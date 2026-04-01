@@ -1,0 +1,39 @@
+:root {
+  --color-primary: #01b4e4;
+  --color-primary-dark: #0099c3;
+  --color-accent: #90cea1;
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: #e3e3e3;
+  --color-text: #1a1a2e;
+  --color-text-muted: #6c757d;
+  --color-header-bg: #032541;
+  --color-header-text: #ffffff;
+  --color-footer-bg: #032541;
+  --color-footer-text: #d1d1d1;
+  --color-banner-from: #032541;
+  --color-banner-to: #01b4e4;
+  --color-score-ring: #21d07a;
+  --color-score-low: #d2d531;
+  --color-score-bad: #db2360;
+  --color-score-bg: #081c22;
+  --color-card-bg: #ffffff;
+  --color-card-shadow: rgba(0, 0, 0, 0.1);
+  --color-tag-bg: #e4f2f5;
+  --color-tag-text: #1a6479;
+  --color-tag-active-bg: #032541;
+  --color-tag-active-text: #ffffff;
+  --color-btn-search: #01b4e4;
+  --color-btn-search-text: #ffffff;
+  --color-btn-load: transparent;
+  --color-btn-load-border: #01b4e4;
+  --color-btn-load-text: #01b4e4;
+
+  --font-body: "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+  --radius-card: 8px;
+  --radius-sm: 4px;
+  --shadow-card: 0 2px 8px var(--color-card-shadow);
+  --transition: 0.2s ease;
+  --sidebar-w: 258px;
+  --header-h: 46px;
+}

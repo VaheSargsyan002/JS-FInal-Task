@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popular Movies TMDB</title>
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/layout/layout.css" />
+    <link rel="stylesheet" href="css/sections/header.css" />
+    <link rel="stylesheet" href="css/sections/sidebar.css" />
+    <link rel="stylesheet" href="css/sections/content.css" />
+    <link rel="stylesheet" href="css/sections/footer.css" />
+    <link rel="stylesheet" href="css/sections/responsive.css" />
+    <link rel="icon" type="image/png" href="images/image.png">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="site-header">
+        <div class="header__inner">
+            <button class="header__menu-btn" id="menu-toggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a class="header__logo" href="#">
+                <img class="topbar__logo" src="images/image copy 3.png" alt="TMDB Logo" />
+            </a>
+
+            <nav class="header__nav" id="mobile-nav">
+                <a class="header__nav-link" href="#">Movies</a>
+                <a class="header__nav-link" href="#">TV Shows</a>
+                <a class="header__nav-link" href="#">People</a>
+                <a class="header__nav-link" href="#">Awards</a>
+                <a class="header__nav-link" href="#">More</a>
+
+                <!-- mobile-only actions -->
+                <div class="header__mobile-actions">
+                    <button class="header__mobile-item" type="button">Add</button>
+                    <button class="header__mobile-item" type="button">EN</button>
+                    <button class="header__mobile-item" type="button">Login</button>
+                    <button class="header__mobile-item" type="button">Join TMDB</button>
+                    <button class="header__mobile-item" type="button">Search</button>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <button class="header__action-btn" title="Add">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z" />
+                    </svg>
+                </button>
+
+                <button class="header__action-btn header__action-btn--lang" title="Language">EN</button>
+
+                <button class="header__action-btn header__action-btn--login" title="Login">
+                    <span>Login</span>
+                </button>
+
+                <button class="header__avatar" title="Profile">Join TMDB</button>
+
+                <button class="header__action-btn header__action-btn--search" title="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+    <!-- ===== MAIN ===== -->
+    <main class="layout-wrap">
+        <h2 class="page-title">Popular Movies</h2>
+        <div class="layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <!-- Sort -->
+                <div class="filter-card">
+                    <button class="filter-card__toggle" data-target="sort-body">
+                        Sort <span class="filter-card__arrow">&#9660;</span>
+                    </button>
+                    <div class="filter-card__body" id="sort-body">
+                        <label class="filter-card__label" for="sort-select">Sort Results By</label>
+                        <select class="filter-card__select" id="sort-select">
+                            <option value="popularity.desc">Popularity Descending</option>
+                            <option value="popularity.asc">Popularity Ascending</option>
+                            <option value="vote_average.desc">Rating Descending</option>
+                            <option value="vote_average.asc">Rating Ascending</option>
+                            <option value="primary_release_date.desc">Release Date Descending</option>
+                            <option value="primary_release_date.asc">Release Date Ascending</option>
+                            <option value="original_title.asc">Title (A-Z)</option>
+                            <option value="original_title.desc">Title (Z-A)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-card">
+                    <button class="filter-card__toggle" data-target="filter-body">
+                        Filter <span class="filter-card__arrow">&#9660;</span>
+                    </button>
+                    <div class="filter-card__body" id="filter-body">
+
+                        <!-- Release Dates -->
+                        <div class="release-dates" style="margin-top:16px">
+                            <p class="filter-card__label">Release Dates</p>
+
+                            <label class="rd-check">
+                                <input class="rd-check__input" type="checkbox" id="rd-all-releases" />
+                                <span class="rd-check__box"></span>
+                                <span class="rd-check__label">Search all releases?</span>
+                            </label>
+
+                            <label class="rd-check" id="rd-countries-row">
+                                <input class="rd-check__input" type="checkbox" id="rd-all-countries" checked />
+                                <span class="rd-check__box"></span>
+                                <span class="rd-check__label">Search all countries?</span>
+                            </label>
+
+                            <div class="rd-country" id="rd-country-wrap">
+                                <div class="custom-select" id="country-dropdown">
+                                    <div class="custom-select__selected" id="country-selected">
+                                        <span id="country-selected-text">🇦🇲 Armenia</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M7 10l5 5 5-5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="custom-select__dropdown" id="country-dropdown-list">
+                                        <div class="custom-select__search-wrap">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                                <path
+                                                    d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                                            </svg>
+                                            <input class="custom-select__search" id="country-search" type="text"
+                                                placeholder="Filter" />
+                                        </div>
+                                        <ul class="custom-select__list" id="country-list"></ul>
+                                    </div>
+                                </div>
+                                <!-- Hidden input carries the value for buildDiscoverUrl -->
+                                <input type="hidden" id="rd-country-select" value="AM" />
+                            </div>
+
+                            <div class="rd-types" id="rd-types-wrap">
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="1" /><span
+                                        class="rd-check__box"></span><span class="rd-check__label">Theatrical
+                                        (limited)</span></label>
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="3" /><span
+                                        class="rd-check__box"></span><span
+                                        class="rd-check__label">Theatrical</span></label>
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="2" /><span
+                                        class="rd-check__box"></span><span
+                                        class="rd-check__label">Premiere</span></label>
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="4" /><span
+                                        class="rd-check__box"></span><span
+                                        class="rd-check__label">Digital</span></label>
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="5" /><span
+                                        class="rd-check__box"></span><span
+                                        class="rd-check__label">Physical</span></label>
+                                <label class="rd-check"><input class="rd-check__input" type="checkbox" value="6" /><span
+                                        class="rd-check__box"></span><span class="rd-check__label">TV</span></label>
+                            </div>
+
+                            <div class="date-range">
+                                <div class="date-range__row">
+                                    <label class="date-range__label">from</label>
+                                    <input class="date-range__input" type="date" id="date-from" />
+                                </div>
+                                <div class="date-range__row">
+                                    <label class="date-range__label">to</label>
+                                    <input class="date-range__input" type="date" id="date-to" />
+                                </div>
+                            </div>
+                        </div>
+                        <hr style="color: gray">
+
+                        <!-- Genres -->
+                        <p class="filter-card__label" style="margin-top:20px">Genres</p>
+                        <div class="genre-list" id="genre-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <hr>
+                        <!-- Languages -->
+                        <div class="rd-language" id="rd-language-wrap">
+                            <div class="custom-select" id="language-dropdown">
+
+                                <h3 class="lang">Language</h3>
+                                <div class="custom-select__selected" id="language-selected">
+                                    <span id="language-selected-text">None Selected</span> <svg width="12" height="12"
+                                        viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z" />
+                                    </svg>
+                                </div>
+                                <div class="custom-select__dropdown" id="language-dropdown-list">
+                                    <div class="custom-select__search-wrap">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                            <path
+                                                d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                                        </svg>
+                                        <input class="custom-select__search" id="language-search" type="text"
+                                            placeholder="Filter" />
+                                    </div>
+                                    <ul class="custom-select__list" id="language-list"></ul>
+                                </div>
+                            </div>
+                            <!-- Hidden input carries the value for buildDiscoverUrl -->
+                            <input type="hidden" id="language-select" value="None Selected" />
+                        </div>
+                        <div class="slider-block">
+                            <p class="slider-block__title">User Score</p>
+
+                            <div class="dual-range" id="score-slider">
+                                <div class="dual-range__track"></div>
+                                <div class="dual-range__fill" id="score-fill"></div>
+
+                                <input type="range" id="score-min" class="dual-range__input" min="0" max="10" step="1"
+                                    value="0" />
+                                <input type="range" id="score-max" class="dual-range__input" min="0" max="10" step="1"
+                                    value="10" />
+
+                                <div class="slider-value-bubble" id="score-min-bubble">0</div>
+                                <div class="slider-value-bubble" id="score-max-bubble">10</div>
+                            </div>
+
+                            <div class="slider-block__ticks slider-block__ticks--score">
+                                <span>0</span>
+                                <span>5</span>
+                                <span>10</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-block">
+                            <p class="slider-block__title">Minimum User Votes</p>
+
+                            <div class="single-range">
+                                <input class="single-range__input" type="range" id="votes-min" min="0" max="500"
+                                    step="50" value="500" />
+                                <div class="slider-value-bubble" id="votes-bubble">0</div>
+
+                            </div>
+
+                            <div class="slider-block__ticks slider-block__ticks--votes">
+                                <span>0</span>
+                                <span>100</span>
+                                <span>200</span>
+                                <span>300</span>
+                                <span>400</span>
+                                <span>500</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-block">
+                            <p class="slider-block__title">Runtime</p>
+
+                            <div class="dual-range" id="runtime-slider">
+                                <div class="dual-range__track"></div>
+                                <div class="dual-range__fill" id="runtime-fill"></div>
+
+                                <input type="range" id="runtime-min" class="dual-range__input" min="0" max="400"
+                                    step="10" value="0" />
+                                <input type="range" id="runtime-max" class="dual-range__input" min="0" max="400"
+                                    step="10" value="400" />
+
+                                <div class="slider-value-bubble" id="runtime-min-bubble">0</div>
+                                <div class="slider-value-bubble" id="runtime-max-bubble">400</div>
+                            </div>
+
+                            <div class="slider-block__ticks slider-block__ticks--runtime">
+                                <span>0</span>
+                                <span>120</span>
+                                <span>240</span>
+                                <span>360</span>
+                            </div>
+                        </div>
+                        <!-- <section class="filter-card filter-card--keywords"> -->
+                        <button class="filter-card__toggle">
+                            <span class="filter-card__title">Keywords</span>
+                            <!-- <span class="filter-card__icon">⌄</span> -->
+                        </button>
+
+                        <div class="filter-card__body" id="keywords-body">
+                            <div class="keyword-input-wrapper">
+                                <div class="keyword-input-container">
+                                    <input type="text" id="keyword-input" class="keyword-input"
+                                        placeholder="Filter by keywords..." autocomplete="off" />
+                                    <ul id="keyword-suggestions" class="keyword-suggestions"></ul>
+                                </div>
+                            </div>
+
+                            <div id="keywords-list" class="keywords-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-search" id="search-btn">Search</button>
+
+            </aside>
+
+            <!-- Movie Grid -->
+            <section class="content">
+                <div class="movie-grid" id="movie-grid">
+                </div>
+
+                <div class="loader" id="loader">
+                    <div class="loader__spinner"></div>
+                </div>
+
+                <div class="error-msg" id="error-msg"></div>
+
+                <div class="load-more-wrap" id="load-more-wrap" style="display:none">
+                    <button class="btn-load-more" id="load-more-btn">Load More</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="bottom-search-wrap" id="bottom-search-wrap">
+        <button class="bottom-search-btn" id="bottom-search-btn">
+            Search
+        </button>
+    </div>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer__inner">
+
+            <!-- LEFT BIG BLOCK -->
+            <div class="footer__left">
+                <div class="footer__logo">
+                    <img src="images/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"
+                        alt="TMDB Footer Logo" width="130" height="94" class="footer__img" />
+                </div>
+
+                <button class="footer__join-btn">JOIN THE COMMUNITY</button>
+            </div>
+
+            <!-- RIGHT LINKS -->
+            <div class="footer__links">
+                <div class="footer__col">
+                    <p class="footer__col-title">THE BASICS</p>
+                    <a href="#">About TMDB</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">API Documentation</a>
+                    <a href="#">API for Business</a>
+                    <a href="#">System Status</a>
+                </div>
+
+                <div class="footer__col">
+                    <p class="footer__col-title">GET INVOLVED</p>
+                    <a href="#">Contribution Bible</a>
+                    <a href="#">Add New Movie</a>
+                    <a href="#">Add New TV Show</a>
+                </div>
+
+                <div class="footer__col">
+                    <p class="footer__col-title">COMMUNITY</p>
+                    <a href="#">Guidelines</a>
+                    <a href="#">Discussions</a>
+                    <a href="#">Leaderboard</a>
+                    <a href="#">Support Forums</a>
+                </div>
+
+                <div class="footer__col">
+                    <p class="footer__col-title">LEGAL</p>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">API Terms of Use</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">DMCA Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
